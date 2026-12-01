@@ -1,0 +1,3 @@
+linea 16: no es un monto valido (pesos, hasta 2 decimales, sin signo)
+linea 17: no es un monto valido (pesos, hasta 2 decimales, sin signo)
+linea 18: no es un monto valido (pesos, hasta 2 decimales, sin signo)
