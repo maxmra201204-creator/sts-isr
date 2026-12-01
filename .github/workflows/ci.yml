@@ -1,0 +1,23 @@
+name: sts-isr
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  probar:
+    runs-on: ubuntu-24.04            # x86-64, mismo entorno que el Dockerfile
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Construir imagen (ensambla y ejecuta make test)
+        run: docker build -t sts/isr .
+
+      - name: Calculo mensual de ejemplo
+        run: docker run --rm sts/isr
+
+      - name: Calculo anual con la misma rutina
+        run: docker run --rm sts/isr sh -c "./isr --anual < datos/bases_anuales.txt"
+
+      - name: Mediciones (informativas)
+        run: docker run --rm sts/isr make medir
